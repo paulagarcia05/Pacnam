@@ -1,0 +1,767 @@
+fileFormatVersion: 2
+guid: 8af9977537e64974b9849ef40dd17a34
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 6289353845755381206
+    second: IMG_2477_0
+  - first:
+      213: 6070635955536406838
+    second: IMG_2477_1
+  - first:
+      213: -7692241496097504339
+    second: IMG_2477_2
+  - first:
+      213: -5115681038598810263
+    second: IMG_2477_3
+  - first:
+      213: -5220183504385784058
+    second: IMG_2477_4
+  - first:
+      213: 651801319362311621
+    second: IMG_2477_5
+  - first:
+      213: -5600843313729140526
+    second: IMG_2477_6
+  - first:
+      213: 7451222177600701185
+    second: IMG_2477_7
+  - first:
+      213: 8865309078920800974
+    second: IMG_2477_8
+  - first:
+      213: -9118138501134803477
+    second: IMG_2477_9
+  - first:
+      213: -8546279357943689986
+    second: IMG_2477_10
+  - first:
+      213: -2361687645721534983
+    second: IMG_2477_11
+  - first:
+      213: 5808691583720552711
+    second: IMG_2477_12
+  - first:
+      213: 4196436493612684161
+    second: IMG_2477_13
+  - first:
+      213: 1219180212502984776
+    second: IMG_2477_14
+  - first:
+      213: -4158892295730048650
+    second: IMG_2477_15
+  - first:
+      213: -228722776398631437
+    second: IMG_2477_16
+  - first:
+      213: -4986090968888641285
+    second: IMG_2477_17
+  - first:
+      213: 9097132950349369080
+    second: IMG_2477_18
+  - first:
+      213: 6208069677510825671
+    second: IMG_2477_19
+  - first:
+      213: -6756039018111630603
+    second: IMG_2477_20
+  - first:
+      213: -7921207618690828864
+    second: IMG_2477_21
+  - first:
+      213: -7633666948186945713
+    second: IMG_2477_22
+  - first:
+      213: 8335756172895286070
+    second: IMG_2477_23
+  - first:
+      213: 6123347354551176435
+    second: IMG_2477_24
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: IMG_2477_0
+      rect:
+        serializedVersion: 2
+        x: 10
+        y: 170
+        width: 24
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6d58cf21006484750800000000000000
+      internalID: 6289353845755381206
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IMG_2477_1
+      rect:
+        serializedVersion: 2
+        x: 44
+        y: 170
+        width: 24
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 639267aec3b3f3450800000000000000
+      internalID: 6070635955536406838
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IMG_2477_2
+      rect:
+        serializedVersion: 2
+        x: 71
+        y: 170
+        width: 20
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: da3c6925d1baf3590800000000000000
+      internalID: -7692241496097504339
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IMG_2477_3
+      rect:
+        serializedVersion: 2
+        x: 92
+        y: 170
+        width: 24
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 965dd1e03337109b0800000000000000
+      internalID: -5115681038598810263
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IMG_2477_4
+      rect:
+        serializedVersion: 2
+        x: 118
+        y: 170
+        width: 20
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6074bbea2ce2e87b0800000000000000
+      internalID: -5220183504385784058
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IMG_2477_5
+      rect:
+        serializedVersion: 2
+        x: 11
+        y: 132
+        width: 22
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5c5b8b8b8d9ab0900800000000000000
+      internalID: 651801319362311621
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IMG_2477_6
+      rect:
+        serializedVersion: 2
+        x: 45
+        y: 132
+        width: 22
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2d88d824eaec542b0800000000000000
+      internalID: -5600843313729140526
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IMG_2477_7
+      rect:
+        serializedVersion: 2
+        x: 70
+        y: 132
+        width: 20
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 103076e971f086760800000000000000
+      internalID: 7451222177600701185
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IMG_2477_8
+      rect:
+        serializedVersion: 2
+        x: 93
+        y: 132
+        width: 22
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ecaae1903a7e70b70800000000000000
+      internalID: 8865309078920800974
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IMG_2477_9
+      rect:
+        serializedVersion: 2
+        x: 118
+        y: 132
+        width: 20
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bed1c0bd75dd57180800000000000000
+      internalID: -9118138501134803477
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IMG_2477_10
+      rect:
+        serializedVersion: 2
+        x: 9
+        y: 92
+        width: 24
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: efc438e3434856980800000000000000
+      internalID: -8546279357943689986
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IMG_2477_11
+      rect:
+        serializedVersion: 2
+        x: 46
+        y: 92
+        width: 21
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9fdd6565999993fd0800000000000000
+      internalID: -2361687645721534983
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IMG_2477_12
+      rect:
+        serializedVersion: 2
+        x: 72
+        y: 92
+        width: 18
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 709f679383e9c9050800000000000000
+      internalID: 5808691583720552711
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IMG_2477_13
+      rect:
+        serializedVersion: 2
+        x: 93
+        y: 92
+        width: 21
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 183154cd1ccbc3a30800000000000000
+      internalID: 4196436493612684161
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IMG_2477_14
+      rect:
+        serializedVersion: 2
+        x: 119
+        y: 92
+        width: 18
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 848fc6b91f56be010800000000000000
+      internalID: 1219180212502984776
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IMG_2477_15
+      rect:
+        serializedVersion: 2
+        x: 11
+        y: 50
+        width: 20
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 671d6e5ed75a846c0800000000000000
+      internalID: -4158892295730048650
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IMG_2477_16
+      rect:
+        serializedVersion: 2
+        x: 45
+        y: 50
+        width: 24
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3fde7b0c8d963dcf0800000000000000
+      internalID: -228722776398631437
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IMG_2477_17
+      rect:
+        serializedVersion: 2
+        x: 71
+        y: 50
+        width: 18
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bf8fb956ea8ddcab0800000000000000
+      internalID: -4986090968888641285
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IMG_2477_18
+      rect:
+        serializedVersion: 2
+        x: 95
+        y: 50
+        width: 20
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8fe431c38328f3e70800000000000000
+      internalID: 9097132950349369080
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IMG_2477_19
+      rect:
+        serializedVersion: 2
+        x: 118
+        y: 49
+        width: 18
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7c618ecda7e772650800000000000000
+      internalID: 6208069677510825671
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IMG_2477_20
+      rect:
+        serializedVersion: 2
+        x: 10
+        y: 8
+        width: 22
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5f207ccde4abd32a0800000000000000
+      internalID: -6756039018111630603
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IMG_2477_21
+      rect:
+        serializedVersion: 2
+        x: 44
+        y: 8
+        width: 22
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0c5b0df93a7321290800000000000000
+      internalID: -7921207618690828864
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IMG_2477_22
+      rect:
+        serializedVersion: 2
+        x: 71
+        y: 8
+        width: 19
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f474da30b54cf0690800000000000000
+      internalID: -7633666948186945713
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IMG_2477_23
+      rect:
+        serializedVersion: 2
+        x: 94
+        y: 8
+        width: 22
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 63371b3131e8ea370800000000000000
+      internalID: 8335756172895286070
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IMG_2477_24
+      rect:
+        serializedVersion: 2
+        x: 118
+        y: 8
+        width: 19
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3fcc950e9ff7af450800000000000000
+      internalID: 6123347354551176435
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      IMG_2477_0: 6289353845755381206
+      IMG_2477_1: 6070635955536406838
+      IMG_2477_10: -8546279357943689986
+      IMG_2477_11: -2361687645721534983
+      IMG_2477_12: 5808691583720552711
+      IMG_2477_13: 4196436493612684161
+      IMG_2477_14: 1219180212502984776
+      IMG_2477_15: -4158892295730048650
+      IMG_2477_16: -228722776398631437
+      IMG_2477_17: -4986090968888641285
+      IMG_2477_18: 9097132950349369080
+      IMG_2477_19: 6208069677510825671
+      IMG_2477_2: -7692241496097504339
+      IMG_2477_20: -6756039018111630603
+      IMG_2477_21: -7921207618690828864
+      IMG_2477_22: -7633666948186945713
+      IMG_2477_23: 8335756172895286070
+      IMG_2477_24: 6123347354551176435
+      IMG_2477_3: -5115681038598810263
+      IMG_2477_4: -5220183504385784058
+      IMG_2477_5: 651801319362311621
+      IMG_2477_6: -5600843313729140526
+      IMG_2477_7: 7451222177600701185
+      IMG_2477_8: 8865309078920800974
+      IMG_2477_9: -9118138501134803477
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -18,12 +18,15 @@ public class Tablero : MonoBehaviour
 
     public Sprite spritePared;
     public Sprite spritePasillo;
+    public Sprite spriteMoneda;
 
     public GameObject pacmanPrefab;
     public int rangoAparicionPacmans = 5;
     private int jugadorFila;
     private int jugadorColumna; 
     private int numPacmans = 4;
+
+    public int totalCoins = 0;
     
     public float get_cell(int row, int column) { return cells[row,column]; }
     public bool is_wall(int row, int column) { return cells[row,column] == 0f; }//Es pared
@@ -114,11 +117,16 @@ public class Tablero : MonoBehaviour
                 bool isWall = is_wall(row, column);
                 bool hasCoin = true;
                 if (isWall)
+                {
                     hasCoin = false;
+                    totalCoins++;
+                }
+
+            
                 GameObject objeto = new GameObject("Casilla");
                 objeto.transform.SetParent(transform);
                 Casilla casilla = objeto.AddComponent<Casilla>();
-                casilla.Inicializar(isWall, hasCoin, row, column, spritePared, spritePasillo);
+                casilla.Inicializar(isWall, hasCoin, row, column, spritePared, spritePasillo,spriteMoneda);
 
                 
                 casilla.transform.position = new Vector3(column * ancho, row * alto, 0);
@@ -153,6 +161,8 @@ public class Tablero : MonoBehaviour
         Casilla casilla = tablero[cell.fila, cell.columna];
        
         jugador.transform.position = new Vector3(cell.columna * casilla.ancho, cell.fila * casilla.alto, -1);
+        SpriteRenderer spriteJugador = jugador.GetComponent<SpriteRenderer>();
+        spriteJugador.sortingOrder = 2;
         
         casilla.isOccupied = true;
     }
@@ -214,6 +224,8 @@ public class Tablero : MonoBehaviour
             pacman.Inicializar(posicion, destino, this);
             pacman.idPacman = i;
             tablero[posicion.fila, posicion.columna].isOccupied = true;
+            SpriteRenderer pacmanSprite = pacman.GetComponent<SpriteRenderer>();
+            pacmanSprite.sortingOrder = 2;
         }
     }
 
@@ -276,7 +288,12 @@ public class Tablero : MonoBehaviour
     {
         Vector3 posicion = jugador.transform.position;
         int columna = Mathf.RoundToInt(posicion.x / tablero[0,0].ancho);
-        int fila = Mathf.RoundToInt(posicion.x / tablero[0, 0].alto);
+        int fila = Mathf.RoundToInt(posicion.y / tablero[0, 0].alto);
         return (fila, columna);
+    }
+    public bool RecogerMoneda(int fila, int columna) 
+    {
+        Casilla casilla = tablero[fila, columna];
+        return casilla.RecogerMoneda();
     }
 }

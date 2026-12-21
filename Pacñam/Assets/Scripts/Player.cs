@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using TMPro;
 
 public class Player : MonoBehaviour
 {
@@ -20,10 +21,13 @@ public class Player : MonoBehaviour
 
     public int playerCoins = 0;
 
+    public TMP_Text coinsText;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         tablero = FindFirstObjectByType<Tablero>();
+        ActualizarTextoMonedas();
     }
 
     // Update is called once per frame
@@ -116,6 +120,7 @@ public class Player : MonoBehaviour
         if (tablero.RecogerMoneda(nuevaFila, nuevaColumna)) 
         {
             playerCoins++;
+            ActualizarTextoMonedas();
         }
 
         //obtener la posicion del mundo de la nueva casilla
@@ -123,5 +128,10 @@ public class Player : MonoBehaviour
 
         moviendo = true;
 
+    }
+
+    public void ActualizarTextoMonedas() 
+    {
+        coinsText.text = playerCoins + " / " + tablero.totalCoins;
     }
 }

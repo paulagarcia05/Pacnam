@@ -163,7 +163,8 @@ public class Tablero : MonoBehaviour
         jugador.transform.position = new Vector3(cell.columna * casilla.ancho, cell.fila * casilla.alto, -1);
         SpriteRenderer spriteJugador = jugador.GetComponent<SpriteRenderer>();
         spriteJugador.sortingOrder = 2;
-        
+        Player componente = jugador.GetComponent<Player>();
+        componente.ActualizarTextoMonedas();
         casilla.isOccupied = true;
     }
     void SituarPacmans()

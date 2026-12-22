@@ -119,10 +119,14 @@ public class Tablero : MonoBehaviour
                 if (isWall)
                 {
                     hasCoin = false;
+                    
+                }
+                else 
+                {
                     totalCoins++;
                 }
 
-            
+
                 GameObject objeto = new GameObject("Casilla");
                 objeto.transform.SetParent(transform);
                 Casilla casilla = objeto.AddComponent<Casilla>();
@@ -296,5 +300,10 @@ public class Tablero : MonoBehaviour
     {
         Casilla casilla = tablero[fila, columna];
         return casilla.RecogerMoneda();
+    }
+    public bool TodasLsMonedasRecogidas() 
+    {
+        Player componente = jugador.GetComponent<Player>();
+        return totalCoins == componente.playerCoins; 
     }
 }

@@ -23,10 +23,16 @@ public class Player : MonoBehaviour
 
     public TMP_Text coinsText;
 
+
+    void Awake()
+    {
+        tablero = FindFirstObjectByType<Tablero>();
+        //ActualizarTextoMonedas();
+    }
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        tablero = FindFirstObjectByType<Tablero>();
+        //tablero = FindFirstObjectByType<Tablero>();
         ActualizarTextoMonedas();
     }
 
@@ -103,35 +109,73 @@ public class Player : MonoBehaviour
     }
     private void IntentarMover((int fila, int columna) direccion) 
     {
-        (int fila, int columna) posicionActual = tablero.ObtenerPosicionJugador();
 
-        
+        if (tablero == null)
+        {
+            Debug.LogError("No se ha encontrado el Tablero.");
+            return;
+        }
+
+        if (GameStats.Instance == null)
+        {
+            Debug.LogError("No existe GameStats en la escena.");
+            return;
+        }
+
+        (int fila, int columna) posicionActual = tablero.ObtenerPosicionJugador();
 
         int nuevaFila = posicionActual.fila + direccion.fila;
         int nuevaColumna = posicionActual.columna + direccion.columna;
-
-        
 
         //comprobar que esté dentro del tablero
         if (!tablero.is_into_maze(nuevaFila,nuevaColumna)) return;
         //comprobar que no sea pared
         if (tablero.is_wall(nuevaFila,nuevaColumna)) return;
 
+        // Preparar el movimiento
+        destinoMovimiento = tablero.GetWorldPosition(nuevaFila, nuevaColumna);
+        moviendo = true;
+        //contabilizar el movimiento
+        GameStats.Instance.AddMovement();
+
+        //comprobar si hay moneda
         if (tablero.RecogerMoneda(nuevaFila, nuevaColumna)) 
         {
             playerCoins++;
             ActualizarTextoMonedas();
+            GameStats.Instance.AddCoin();
+
+            //Finalizar partida si ha cogido todas las monedas
+            if(playerCoins >= tablero.totalCoins) 
+            {
+                GameStats.Instance.FinishGame();
+                return;
+            }
         }
 
-        //obtener la posicion del mundo de la nueva casilla
-        destinoMovimiento = tablero.GetWorldPosition(nuevaFila, nuevaColumna);
+        
 
-        moviendo = true;
 
     }
 
     public void ActualizarTextoMonedas() 
     {
+        if (coinsText == null)
+        {
+            Debug.LogError("No está asignado coinsText en el Inspector.");
+            return;
+        }
+
+        if (tablero == null)
+        {
+            tablero = FindFirstObjectByType<Tablero>();
+        }
+
+        if (tablero == null)
+        {
+            Debug.LogError("No se ha encontrado el Tablero.");
+            return;
+        }
         coinsText.text = playerCoins + " / " + tablero.totalCoins;
     }
 }

@@ -13,6 +13,8 @@ public class GameStats : MonoBehaviour
 
     private bool partidaFinalizada = false;
 
+    private int nextExtraLife = 100;
+
     public float GetTime() 
     {
         if (partidaFinalizada) return endTime;
@@ -36,7 +38,15 @@ public class GameStats : MonoBehaviour
         endTime = 0;
         partidaFinalizada=false;
     }
-    public void AddCoin() { coins++; }
+    public void AddCoin() 
+    {
+        coins++;
+        if (coins >= nextExtraLife) 
+        {
+            HealthManager.Instance.GainLife();
+            nextExtraLife += 100;
+        }
+    }
     public void AddMovement() {movements++;}
     public void FinishGame() 
     {

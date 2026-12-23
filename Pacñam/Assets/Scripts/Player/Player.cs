@@ -157,7 +157,15 @@ public class Player : MonoBehaviour
 
 
     }
+    public void Teletransportar((int fila, int columna) nuevaPosicion) 
+    {
+        moviendo = false;
+        destinoMovimiento = Vector3.zero;
 
+        stickArmed = true;
+        Vector3 nuevaPosicionMundo = tablero.GetWorldPosition(nuevaPosicion.fila, nuevaPosicion.columna);
+        transform.position = nuevaPosicionMundo;
+    }
     public void ActualizarTextoMonedas() 
     {
         if (coinsText == null)

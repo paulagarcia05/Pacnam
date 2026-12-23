@@ -208,7 +208,7 @@ public class Pacman : MonoBehaviour
     }
     private void OnTriggerEnter2D(Collider2D other)
     {
-        if(other.CompareTag("Player"))
-            GameStats.Instance.FinishGame();
+        if (other.CompareTag("Player"))
+            HealthManager.Instance.LoseLife();
     }
 }

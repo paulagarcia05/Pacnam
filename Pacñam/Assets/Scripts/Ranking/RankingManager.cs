@@ -47,6 +47,11 @@ public class RankingManager
         return GetAllRecords().OrderByDescending(r => r.coins).ThenBy(r => r.movements).ThenBy(r => r.time).Take(20).ToList();
     }
 
+    public static List<GameRecord> GetTop5()
+    {
+        return GetAllRecords().OrderByDescending(r => r.coins).ThenBy(r => r.movements).ThenBy(r => r.time).Take(5).ToList();
+    }
+
     //borrar todos los datos 
     public static void ResetRanking()
     {

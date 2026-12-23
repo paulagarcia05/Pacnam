@@ -8,6 +8,7 @@ using UnityEngine.UIElements;
 
 public class Tablero : MonoBehaviour
 {
+    public static Tablero Instance;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     public int number_rows = 31;
     public int number_columns = 31;
@@ -34,6 +35,7 @@ public class Tablero : MonoBehaviour
 
     void Start()
     {
+        Instance = this;
         jugador = GameObject.Find("Jugador");
         
         GenerarTableroDFS();
@@ -142,7 +144,7 @@ public class Tablero : MonoBehaviour
 
   
 
-    void SituarJugador() //el jugador solo puede aparecer en los pasillos
+    public void SituarJugador() //el jugador solo puede aparecer en los pasillos
     {
         List<(int fila, int columna)> cellsTransitables = new List<(int fila, int columna)>();
         for (int row = 0; row < number_rows; row++)
@@ -159,32 +161,59 @@ public class Tablero : MonoBehaviour
         int indice_random = UnityEngine.Random.Range(0, cellsTransitables.Count);
 
         var cell = cellsTransitables[indice_random];
+
+        var posicionAnterior = ObtenerPosicionJugador();
+        if (is_into_maze(posicionAnterior.fila, posicionAnterior.columna)){tablero[posicionAnterior.fila, posicionAnterior.columna].isOccupied = false;}
+
         jugadorFila = cell.fila;
         jugadorColumna = cell.columna;
+        Player componente = jugador.GetComponent<Player>();
+        componente.Teletransportar(cell);
+
 
         Casilla casilla = tablero[cell.fila, cell.columna];
-       
-        jugador.transform.position = new Vector3(cell.columna * casilla.ancho, cell.fila * casilla.alto, -1);
+        casilla.isOccupied = true;
+
+        // Actualizar el sprite
         SpriteRenderer spriteJugador = jugador.GetComponent<SpriteRenderer>();
         spriteJugador.sortingOrder = 2;
-        Player componente = jugador.GetComponent<Player>();
+
+        
+        
         componente.ActualizarTextoMonedas();
-        casilla.isOccupied = true;
+        
     }
+    public (int fila, int columna) ObtenerPosicionJugador()
+    {
+        Vector3 posicion = jugador.transform.position;
+        int columna = Mathf.RoundToInt(posicion.x / tablero[0, 0].ancho);
+        int fila = Mathf.RoundToInt(posicion.y / tablero[0, 0].alto);
+        return (fila, columna);
+    }
+
+    public Vector3 GetWorldPosition(int row, int column) 
+    {
+        Casilla casilla = tablero[row, column];
+        return new Vector3(column * casilla.ancho, row * casilla.alto, -1);
+    }
+
+    //////////////////////////////////////////
+    /// PACMANS
+    //////////////////////////////////////////
     void SituarPacmans()
     {
         List<(int fila, int columna)> casillasDisponibles = new List<(int fila, int columna)>();
-        for (int fila = 0; fila <  number_rows; fila ++)
+        for (int fila = 0; fila < number_rows; fila++)
         {
-            for (int columna = 0; columna <  number_columns ; columna++)
+            for (int columna = 0; columna < number_columns; columna++)
             {
                 Casilla casilla = tablero[fila, columna];
-                if(casilla != null && !casilla.isWall && !casilla.isOccupied) 
+                if (casilla != null && !casilla.isWall && !casilla.isOccupied)
                 {
                     //comprobar la distancia respecto al jugador
-                    int distancia = Mathf.Abs(fila-jugadorFila) + Mathf.Abs(columna-jugadorColumna);
-                    
-                    if(distancia>= rangoAparicionPacmans)
+                    int distancia = Mathf.Abs(fila - jugadorFila) + Mathf.Abs(columna - jugadorColumna);
+
+                    if (distancia >= rangoAparicionPacmans)
                         casillasDisponibles.Add((fila, columna));
                 }
             }
@@ -198,7 +227,7 @@ public class Tablero : MonoBehaviour
         }
 
         //elegir las posiciones iniciales de los cuatro pacman
-        List<(int fila, int columna)> posicionesPacman = new List<(int fila, int columna)> ();
+        List<(int fila, int columna)> posicionesPacman = new List<(int fila, int columna)>();
         for (int i = 0; i < numPacmans; i++)
         {
             int indice = UnityEngine.Random.Range(0, casillasDisponibles.Count);
@@ -216,10 +245,10 @@ public class Tablero : MonoBehaviour
         var destino3 = CalcularDestinoPorPasillo(posicionPacman1, 4);
         var destino4 = CalcularDestinoPorPasillo(destino1, 2);
         //guardar los destinos en una lista 
-        List<(int fila, int columna)> destinos = new List<(int fila, int columna)> { destino1,destino2,destino3,destino4};
-        
+        List<(int fila, int columna)> destinos = new List<(int fila, int columna)> { destino1, destino2, destino3, destino4 };
+
         //crear los 4 pacmans y asignar los destinos
-        for (int i = 0; i < numPacmans; i++) 
+        for (int i = 0; i < numPacmans; i++)
         {
             var posicion = posicionesPacman[i];
             var destino = destinos[i];
@@ -233,13 +262,6 @@ public class Tablero : MonoBehaviour
             pacmanSprite.sortingOrder = 2;
         }
     }
-
-    public Vector3 GetWorldPosition(int row, int column) 
-    {
-        Casilla casilla = tablero[row, column];
-        return new Vector3(column * casilla.ancho, row * casilla.alto, -1);
-    }
-
     private (int fila, int columna) CalcularDestinoPorPasillo((int fila, int columna) inicio, int distancia) 
     {
         var actual = inicio;
@@ -268,7 +290,6 @@ public class Tablero : MonoBehaviour
         }
         return actual;
     }
-
     public (int fila, int columna) ObtenerDestino(Pacman pacman) 
     {
         switch (pacman.idPacman) 
@@ -289,13 +310,11 @@ public class Tablero : MonoBehaviour
 
         }
     }
-    public (int fila, int columna) ObtenerPosicionJugador() 
-    {
-        Vector3 posicion = jugador.transform.position;
-        int columna = Mathf.RoundToInt(posicion.x / tablero[0,0].ancho);
-        int fila = Mathf.RoundToInt(posicion.y / tablero[0, 0].alto);
-        return (fila, columna);
-    }
+    
+    
+    
+    
+    
     public bool RecogerMoneda(int fila, int columna) 
     {
         Casilla casilla = tablero[fila, columna];

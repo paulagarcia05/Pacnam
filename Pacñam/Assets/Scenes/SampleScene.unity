@@ -733,7 +733,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::HealthManager
   heartPrefab: {fileID: 5273369215734831496, guid: ee9873c93871ca8499ad04232db2ff6f, type: 3}
   heartsContainer: {fileID: 2125731296}
-  currentLives: 5
+  currentLives: 1
 --- !u!4 &1767481215
 Transform:
   m_ObjectHideFlags: 0

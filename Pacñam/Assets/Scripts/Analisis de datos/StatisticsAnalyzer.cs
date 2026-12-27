@@ -9,7 +9,9 @@ public class StatisticsAnalyzer : MonoBehaviour
 {
     public TMP_Text statisticsText;
     private const double ALPHA = 0.05;
-    public HistogramChart grafica;
+    public HistogramChart graficaMonedas;
+    public HistogramChart graficaMovimientos;
+    public HistogramChart graficaTiempo;
 
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -35,7 +37,9 @@ public class StatisticsAnalyzer : MonoBehaviour
 
         var primerJugador = players.First();
 
-        MostrarGraficaMonedas(primerJugador.Key);
+        MostrarGraficaMonedas();
+        MostrarGraficaMovimientos();
+        MostrarGraficaTiempo();
 
         foreach (var player in players) 
         {
@@ -128,19 +132,52 @@ public class StatisticsAnalyzer : MonoBehaviour
 
         return sortedValues[lowerIndex] + (sortedValues[upperIndex] - sortedValues[lowerIndex]) * fraction;
     }
-    public void MostrarGraficaMonedas(string initials) 
+
+    /// <summary>
+    /// MOSTRAR GRAFICAS
+    /// </summary>
+    public void MostrarGraficaMonedas() 
     {
         List<GameRecord> records = RankingManager.GetAllRecords();
 
-        double[] coins = records.Where(r => r.initials == initials).Select(r => (double)r.coins).ToArray();
+        double[] coins = records.Select(r => (double)r.coins).ToArray();
 
         if(coins.Length < 2) 
         {
             Debug.Log("No hay suficientes datos para mostrar la gráfica.");
             return;
         }
-        grafica.SetData(coins);
+        graficaMonedas.SetTitle("Distribución de MONEDAS");
+        graficaMonedas.SetData(coins);
+    }
 
-        Debug.Log("Gráfica actualizada: " + initials);
+    public void MostrarGraficaMovimientos()
+    {
+        List<GameRecord> records = RankingManager.GetAllRecords();
+
+        double[] moves = records.Select(r => (double)r.movements).ToArray();
+
+        if (moves.Length < 2)
+        {
+            Debug.Log("No hay suficientes datos para mostrar la gráfica.");
+            return;
+        }
+        graficaMovimientos.SetTitle("Distribución de MOVIMIENTOS");
+        graficaMovimientos.SetData(moves);//luego se tiene que cambiar a la grafica correspondiente 
+    }
+
+    public void MostrarGraficaTiempo()
+    {
+        List<GameRecord> records = RankingManager.GetAllRecords();
+
+        double[] times = records.Select(r => (double)r.time).ToArray();
+
+        if (times.Length < 2)
+        {
+            Debug.Log("No hay suficientes datos para mostrar la gráfica.");
+            return;
+        }
+        graficaTiempo.SetTitle("Distribución de TIEMPO");
+        graficaTiempo.SetData(times); //luego se tiene que cambiar a la grafica correspondiente 
     }
 }

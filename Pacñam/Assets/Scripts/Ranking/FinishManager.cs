@@ -27,6 +27,7 @@ public class FinishManager : MonoBehaviour
     }
     public void GuardarPartida() 
     {
+        Debug.Log("GuardarPartida() se ha ejecutado");
         if (saved) return;
         string initials = initialsInput.text.Trim().ToUpper();
 
@@ -51,8 +52,6 @@ public class FinishManager : MonoBehaviour
     void MostrarRanking() 
     {
         List<GameRecord> ranking = RankingManager.GetTop20();
-
-        rankingText.text = "RANKING\n\n";
 
         for (int i = 0; i<ranking.Count; i++) 
         {

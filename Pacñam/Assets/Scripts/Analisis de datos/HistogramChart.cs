@@ -1,175 +1,141 @@
+using System;
 using System.Linq;
 using UnityEngine;
-using UnityEngine.UI;
+using XCharts.Runtime;
 
-public class HistogramChart : Graphic
+[RequireComponent(typeof(LineChart))]
+public class HistogramChart : MonoBehaviour
 {
     [Header("Configuración")]
     public int bins = 10;
-    public float curveThickness = 3f;
+    [Header("Opciones")]
+    public bool showNormalCurve = true;
+    public string chartTitle = "Histograma";
 
-    [Header("Colores")]
-    public Color histogramColor = new Color(0.3f, 0.6f, 0.9f, 0.65f);
-    public Color normalCurveColor = Color.red;
+    private LineChart chart;
 
-    private double[] data = new double[0];
 
-    public void SetData(double[] values)
+    private void Awake()
     {
-        if (values == null)
-        {
-            data = new double[0];
-        }
-        else
-        {
-            data = values.Where(v => !double.IsNaN(v) && !double.IsInfinity(v)).ToArray();
-        }
-
-        SetVerticesDirty();
+        chart = GetComponent<LineChart>();
+        ConfigureChart();
     }
-    protected override void OnPopulateMesh(VertexHelper vh)
+    private void ConfigureChart() 
     {
-        vh.Clear();
+        // Tooltip
+        var tooltip = chart.EnsureChartComponent<Tooltip>();
+        tooltip.show = true;
 
-        if (data.Length < 2) return;
+        // Leyenda
+        var legend = chart.EnsureChartComponent<Legend>();
+        legend.show = true;
 
-        Rect rect = GetPixelAdjustedRect();
+        // Eje X
+        var xAxis = chart.EnsureChartComponent<XAxis>();
+        xAxis.show = true;
+        xAxis.type = Axis.AxisType.Category;
+        xAxis.boundaryGap = true;
 
+        // Eje Y
+        var yAxis = chart.EnsureChartComponent<YAxis>();
+        yAxis.show = true;
+        yAxis.type = Axis.AxisType.Value;
+    }
+    
+    
+    public void SetData(double[] values) 
+    {
+        if (chart == null) GetComponent<LineChart>();
+
+        if (values == null) return;
+
+        double[] data = values.Where(v => !double.IsNaN(v) && !double.IsInfinity(v)).ToArray();
+        if(data.Length == 0)return;
+
+        //calcular limites
         double min = data.Min();
         double max = data.Max();
+        if (max == min)
+        {
+            min -= 0.5;
+            max += 0.5;
+        }
 
-        if (max <= min) return;
-
+        // Calcular media y desviación típica
         double mean = data.Average();
 
-        double variance = data.Sum(v =>(v - mean) * (v - mean)) / (data.Length - 1);
+        double variance = data.Sum(v => (v - mean) * (v - mean)) / data.Length;
+        double sd = Math.Sqrt(variance);
 
-        double sd = System.Math.Sqrt(variance);
-
-        if (sd <= 0) return;
-
+        // Calcular intervalos
         int numberBins = Mathf.Max(2, bins);
         double binWidth = (max - min) / numberBins;
 
         int[] frequencies = new int[numberBins];
-
-        foreach (double value in data)
+        foreach(double value in data) 
         {
             int index = (int)((value - min) / binWidth);
 
-            if (index >= numberBins) index = numberBins - 1;
+            if (index >= numberBins)
+                index = numberBins - 1;
 
             frequencies[index]++;
         }
 
-        // Densidad del histograma.
-        double[] densities = new double[numberBins];
+        // Limpiar gráfico anterior
+        chart.RemoveData();
 
-        double maxY = 0;
+        // Crear serie de barras
+        chart.AddSerie<Bar>("Frecuencia");
 
+        // Crear serie de línea
+        if (showNormalCurve)
+            chart.AddSerie<Line>("Distribución normal");
+
+        // Añadir intervalos y frecuencias
         for (int i = 0; i < numberBins; i++)
         {
-            densities[i] = frequencies[i] /(data.Length * binWidth);
+            double lower = min + i * binWidth;
+            double upper = lower + binWidth;
 
-            maxY = System.Math.Max(maxY, densities[i]);
-        }
+            string interval =$"{lower:F2} - {upper:F2}";
 
-        // Densidad de la distribución normal teórica.
-        double[] curve = new double[101];
+            // Etiqueta del eje X
+            chart.AddXAxisData(interval);
 
-        for (int i = 0; i <= 100; i++)
-        {
-            double x = min + (max - min) * i / 100.0;
+            // Frecuencia del intervalo
+            chart.AddData(0, frequencies[i]);
 
-            double z = (x - mean) / sd;
+            // Curva normal
+            if (showNormalCurve)
+            {
+                double expectedFrequency = 0;
 
-            curve[i] = System.Math.Exp(-0.5 * z * z) /(sd * System.Math.Sqrt(2 * System.Math.PI));
+                if (sd > 0)
+                {
+                    double center = (lower + upper) / 2.0;
 
-            maxY = System.Math.Max(maxY, curve[i]);
-        }
+                    double z = (center - mean) / sd;
 
-        if (maxY <= 0)return;
+                    double density = Math.Exp(-0.5 * z * z) /(sd * Math.Sqrt(2 * Math.PI));
 
-        // Dibujar barras.
-        for (int i = 0; i < numberBins; i++)
-        {
-            float xMin = rect.xMin +rect.width * i / numberBins;
-
-            float xMax = rect.xMin +rect.width * (i + 1) / numberBins;
-
-            float barHeight = (float)(densities[i] / maxY * rect.height);
-
-            float gap = rect.width / numberBins * 0.04f;
-
-            AddQuad(vh,new Vector2(xMin + gap, rect.yMin),new Vector2(xMax - gap, rect.yMin + barHeight),histogramColor);
-        }
-
-        // Dibujar curva normal.
-        for (int i = 0; i < 100; i++)
-        {
-            float x1 = rect.xMin + rect.width * i / 100f;
-            float x2 = rect.xMin + rect.width * (i + 1) / 100f;
-
-            float y1 = rect.yMin +(float)(curve[i] / maxY * rect.height);
-
-            float y2 = rect.yMin +(float)(curve[i + 1] / maxY * rect.height);
-
-            AddLine(vh,new Vector2(x1, y1),new Vector2(x2, y2),curveThickness,normalCurveColor);
+                    expectedFrequency =density * data.Length * binWidth;
+                }
+                chart.AddData(1, expectedFrequency);
+            }
         }
     }
-    private void AddQuad(VertexHelper vh,Vector2 bottomLeft,Vector2 topRight,Color color)
+
+    public void SetTitle(string newTitle)
     {
-        int start = vh.currentVertCount;
+        chartTitle = newTitle;
 
-        UIVertex vertex = UIVertex.simpleVert;
-        vertex.color = color;
+        if (chart == null)
+            chart = GetComponent<LineChart>();
 
-        vertex.position = bottomLeft;
-        vh.AddVert(vertex);
-
-        vertex.position = new Vector2(topRight.x, bottomLeft.y);
-        vh.AddVert(vertex);
-
-        vertex.position = topRight;
-        vh.AddVert(vertex);
-
-        vertex.position = new Vector2(bottomLeft.x, topRight.y);
-        vh.AddVert(vertex);
-
-        vh.AddTriangle(start, start + 1, start + 2);
-        vh.AddTriangle(start, start + 2, start + 3);
+        var title = chart.EnsureChartComponent<Title>();
+        title.show = true;
+        title.text = chartTitle;
     }
 
-    private void AddLine(
-        VertexHelper vh,
-        Vector2 start,
-        Vector2 end,
-        float thickness,
-        Color color)
-    {
-        Vector2 direction = (end - start).normalized;
-
-        Vector2 perpendicular = new Vector2(-direction.y, direction.x) * thickness * 0.5f;
-
-        int index = vh.currentVertCount;
-
-        UIVertex vertex = UIVertex.simpleVert;
-        vertex.color = color;
-
-        vertex.position = start - perpendicular;
-        vh.AddVert(vertex);
-
-        vertex.position = start + perpendicular;
-        vh.AddVert(vertex);
-
-        vertex.position = end + perpendicular;
-        vh.AddVert(vertex);
-
-        vertex.position = end - perpendicular;
-        vh.AddVert(vertex);
-
-        vh.AddTriangle(index, index + 1, index + 2);
-        vh.AddTriangle(index, index + 2, index + 3);
-    }
-    
 }

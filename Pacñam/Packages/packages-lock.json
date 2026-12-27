@@ -1,5 +1,12 @@
 {
   "dependencies": {
+    "com.monitor1394.xcharts": {
+      "version": "https://github.com/XCharts-Team/XCharts.git#3.0",
+      "depth": 0,
+      "source": "git",
+      "dependencies": {},
+      "hash": "58d76f6a775027bb539b8fee14ae25d4ef86de89"
+    },
     "com.unity.2d.animation": {
       "version": "13.0.5",
       "depth": 0,

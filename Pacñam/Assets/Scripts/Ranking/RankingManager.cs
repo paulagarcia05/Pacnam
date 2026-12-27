@@ -18,6 +18,8 @@ public class RankingManager
         List<GameRecord> records = GetAllRecords();
 
         records.Add(record);
+        Debug.Log("REGISTROS ANTES DE GUARDAR: " + (records.Count - 1));
+        Debug.Log("REGISTROS DESPUÉS DE GUARDAR: " + records.Count);
         GameRecordList data = new GameRecordList();
         data.records = records;
 

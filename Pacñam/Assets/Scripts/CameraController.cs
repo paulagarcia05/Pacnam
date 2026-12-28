@@ -18,7 +18,16 @@ public class CameraController : MonoBehaviour
         //situar la cámara en el centro
         transform.position = new Vector3(centroX, centroY, -10);
 
+        //calcular dimensiones del tablero 
+        float anchoTablero = tablero.number_columns * ancho;
+        float altoTablero = tablero.number_rows * alto;
 
+        //ajustar zoom de la camara
+        Camera cam = GetComponent<Camera>();
+        float zoomHorizontal = anchoTablero / (2 * cam.aspect);
+        float zoomVertical = altoTablero / 2;
+
+        cam.orthographicSize = Mathf.Max(zoomHorizontal, zoomVertical) * 1.1f;
     }
 
     // Update is called once per frame

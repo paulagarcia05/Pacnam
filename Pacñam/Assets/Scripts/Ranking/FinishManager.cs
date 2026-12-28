@@ -11,9 +11,12 @@ public class FinishManager : MonoBehaviour
 
     private bool saved = false;
 
+    private StatisticsAnalyzer statisticsAnalyzer;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        statisticsAnalyzer = GameObject.Find("StatisticsAnalyzer").GetComponent<StatisticsAnalyzer>(); ;
         MostrarEstadisticas();
         MostrarRanking();
     }
@@ -47,12 +50,13 @@ public class FinishManager : MonoBehaviour
 
         initialsInput.interactable = false;
         MostrarRanking();
+        statisticsAnalyzer.MostrarEstadisticas();
     }
 
     void MostrarRanking() 
     {
         List<GameRecord> ranking = RankingManager.GetTop20();
-
+        rankingText.text = "";
         for (int i = 0; i<ranking.Count; i++) 
         {
             GameRecord record = ranking[i];

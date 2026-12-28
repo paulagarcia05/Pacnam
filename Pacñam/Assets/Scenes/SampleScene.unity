@@ -778,15 +778,19 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0d5e6a7b40dc5ed41abf609313920688, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Tablero
-  number_rows: 31
-  number_columns: 31
+  number_rows: 20
+  number_columns: 25
   jugador: {fileID: 2092146424}
-  spritePared: {fileID: -5389453390103623077, guid: 35db2e1c428c88f418ca9989872bd0f8, type: 3}
-  spritePasillo: {fileID: 7874264352426801502, guid: e968900fd2552514f9f719e2b7464746, type: 3}
+  spritePared: {fileID: 8901374488737789482, guid: 761f630c69269a54b8c9a87ee7bd4e51, type: 3}
+  spritePasillo: {fileID: 4758952892920016243, guid: 985b5d661f1cec947a8682d2ecfe8b5a, type: 3}
   spriteMoneda: {fileID: 7675826601332790545, guid: e7fb7c9cd58a71d44adfaf6277b9f7bc, type: 3}
   pacmanPrefab: {fileID: 7501141055957840783, guid: 460b636e0a4b3e747840a53a2edcb3f9, type: 3}
   rangoAparicionPacmans: 5
   totalCoins: 0
+  minSize: 10
+  maxDepth: 4
+  minRoomSize: 3
+  maxRoomSize: 5
 --- !u!4 &2012546058
 Transform:
   m_ObjectHideFlags: 0
@@ -870,7 +874,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 6070635955536406838, guid: 8af9977537e64974b9849ef40dd17a34, type: 3}
+  m_Sprite: {fileID: -1183562079608304716, guid: 04ec88749b585294fa9a7e4812ae1ae7, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -950,7 +954,7 @@ BoxCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 0.24, y: 0.34}
+    oldSize: {x: 0.24, y: 0.29}
     newSize: {x: 0.24, y: 0.34}
     adaptiveTilingThreshold: 0.5
     drawMode: 0

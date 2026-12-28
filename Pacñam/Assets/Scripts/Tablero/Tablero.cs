@@ -8,6 +8,10 @@ using UnityEngine.UIElements;
 
 public class Tablero : MonoBehaviour
 {
+    private const int PARED = 0;
+    private const int PASILLO = 1;
+    private const int HABITACION = 2;
+
     public static Tablero Instance;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     public int number_rows = 31;
@@ -28,10 +32,42 @@ public class Tablero : MonoBehaviour
     private int numPacmans = 4;
 
     public int totalCoins = 0;
-    
+
+    //HABITACIONES
+    public int minSize = 10;
+    public int maxDepth = 4;
+    public int minRoomSize = 3;
+    public int maxRoomSize = 5;
+    BSPNode raiz;
     public float get_cell(int row, int column) { return cells[row,column]; }
-    public bool is_wall(int row, int column) { return cells[row,column] == 0f; }//Es pared
+    public bool is_wall(int row, int column) { return cells[row, column] == PARED; }//Es pared
     public bool is_into_maze(float fila, float columna) { return 0 <= fila && fila < number_rows && 0 <= columna && columna < number_columns; }
+
+    //CLASE BSPNODE
+    public class BSPNode 
+    {
+        public int x;
+        public int y;
+        public int width;
+        public int height;
+
+        public BSPNode left;
+        public BSPNode right;
+
+        public (int x, int y, int width, int height)? room;
+        //CONSTRCUTOR
+        public BSPNode(int x, int y, int width, int height)
+        {
+            this.x = x;
+            this.y = y;
+            this.width = width;
+            this.height = height;
+
+            left = null;
+            right = null;
+            room = null;
+        }
+    }
 
     void Start()
     {
@@ -39,7 +75,13 @@ public class Tablero : MonoBehaviour
         jugador = GameObject.Find("Jugador");
         
         GenerarTableroDFS();
+
+        raiz = new BSPNode(1, 1, number_columns - 2, number_rows - 2);
+        DividirBSP(raiz, 0);
+        CrearHabitacionesBSP(raiz);
+
         CrearTablero();
+
         SituarJugador();
         SituarPacmans();
     }
@@ -103,7 +145,78 @@ public class Tablero : MonoBehaviour
             }
         }
     }
+    void DividirBSP(BSPNode node, int depth) 
+    {
+        if(depth >= maxDepth) return;
 
+        int width = node.width;
+        int height = node.height;
+
+        bool canVertical = width >= 2 + minSize;
+        bool canHorizontal = height >= 2 + minSize;
+
+        if (!canVertical && !canHorizontal) return;
+
+        bool vertical;
+        if(canVertical && canHorizontal) 
+        {
+            if(width>height) vertical = true;
+            else if(height>width) vertical = false;
+            else vertical = UnityEngine.Random.value > 0.5f;
+        }
+        else if(canVertical) vertical  = true;
+        else vertical = false;
+
+        //hacmeos division vertical
+        if (vertical) 
+        {
+            int division = UnityEngine.Random.Range(minSize, width - minSize);
+            //HIJOS
+            node.left = new BSPNode(node.x, node.y, division, height);
+            node.right = new BSPNode(node.x + division, node.y, width - division, height);
+        }
+        else //division en hortizontal
+        {
+            int division = UnityEngine.Random.Range(minSize, height - minSize);
+            //HIJOS
+            node.left = new BSPNode(node.x, node.y, width, division);
+            node.right = new BSPNode(node.x, node.y + division, width, height - division);
+        }
+        DividirBSP(node.left, depth + 1);
+        DividirBSP(node.right, depth + 1);
+    }
+    void CrearHabitacionesBSP(BSPNode node) 
+    {
+        if (node.left != null) CrearHabitacionesBSP(node.left);
+        if (node.right != null) CrearHabitacionesBSP(node.right);
+
+        if (node.left != null || node.right != null) return;
+
+        int maxWidth = Mathf.Min(maxRoomSize, node.width - 2);
+        int maxHeight = Mathf.Min(maxRoomSize, node.height - 2);
+
+        if (maxWidth < minRoomSize || maxHeight < minRoomSize) return;
+
+        //elegir el tamaño de la habitacion
+        int roomWidth = UnityEngine.Random.Range(minRoomSize, maxWidth);
+        int roomHeigth = UnityEngine.Random.Range(minRoomSize, maxHeight);
+        //elegir la posicion dentro del nodo
+        int roomX = UnityEngine.Random.Range(node.x + 1, node.x + node.width - roomWidth - 1);
+        int roomY = UnityEngine.Random.Range(node.y + 1, node.y + node.height - roomHeigth - 1);
+
+        //guardar la habitacion en el nodo
+        node.room = (roomX, roomY, roomWidth, roomHeigth);
+
+        // Comprobar qué zonas se pueden ampliar
+        for (int fila = roomY; fila < roomY + roomHeigth; fila++)
+        {
+            for (int columna = roomX; columna < roomX + roomWidth; columna++)
+            {
+                if (cells[fila, columna] == PARED)cells[fila, columna] = HABITACION;
+            }
+        }
+
+    }
     void CrearTablero() //se crea un tablero de Casillas, las casillas sirven para almacenar si hay alguien y para cambiar el sprite
     {
         tablero = new Casilla[number_rows, number_columns];
@@ -116,14 +229,10 @@ public class Tablero : MonoBehaviour
         {
             for (int column = 0; column < number_columns; column++)
             {
-                bool isWall = is_wall(row, column);
-                bool hasCoin = true;
-                if (isWall)
-                {
-                    hasCoin = false;
-                    
-                }
-                else 
+                bool isWall = cells[row, column] == PARED;
+                bool hasCoin = cells[row, column] == PASILLO;
+
+                if (hasCoin)
                 {
                     totalCoins++;
                 }
@@ -142,8 +251,10 @@ public class Tablero : MonoBehaviour
         }
     }
 
-  
 
+    //////////////////////////////////////////
+    /// SITUAR AL JUGADOR
+    //////////////////////////////////////////
     public void SituarJugador() //el jugador solo puede aparecer en los pasillos
     {
         List<(int fila, int columna)> cellsTransitables = new List<(int fila, int columna)>();
@@ -198,7 +309,7 @@ public class Tablero : MonoBehaviour
     }
 
     //////////////////////////////////////////
-    /// PACMANS
+    /// SITUAR A LOS PACMANS Y DARLES OBJETIVO
     //////////////////////////////////////////
     void SituarPacmans()
     {

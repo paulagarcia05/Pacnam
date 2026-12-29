@@ -14,7 +14,7 @@ GameObject:
   - component: {fileID: 6741641518782584666}
   - component: {fileID: 3763573491123420934}
   m_Layer: 0
-  m_Name: Pacman
+  m_Name: Fantasma
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -103,12 +103,12 @@ MonoBehaviour:
   m_GameObject: {fileID: 7501141055957840783}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ac241922db8177e4f85ba6b160c04a54, type: 3}
+  m_Script: {fileID: 11500000, guid: 660cc19f447a85a4db71f917d4302f70, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Pacman
-  idPacman: 0
+  idFantasma: 0
   heuristica: {fileID: 2786140333228958011, guid: 4e7be2f67b60e8b4c9d1219d0024c4f3, type: 3}
-  velocidad: 1
+  velocidad: 3
   tiempoEntreCasillas: 0.5
   intervaloRecalculo: 0.5
 --- !u!61 &6741641518782584666

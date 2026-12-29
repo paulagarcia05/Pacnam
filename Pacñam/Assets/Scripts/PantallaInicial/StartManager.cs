@@ -14,8 +14,6 @@ public class StartManager : MonoBehaviour
     {
         List<GameRecord> ranking = RankingManager.GetTop5();
 
-        rankingText.text = "RANKING\n\n";
-
         for (int i = 0; i < ranking.Count; i++)
         {
             GameRecord record = ranking[i];
@@ -23,9 +21,9 @@ public class StartManager : MonoBehaviour
             rankingText.text +=
                 (i + 1) + ". " +
                 record.initials + " | " +
-                record.coins + " monedas | " +
+                record.coins + " COINS | " +
                 record.movements + " mov. | " +
-                record.time.ToString("F1") + " s\n";
+                record.time.ToString("F1") + "s\n";
         }
     }
    

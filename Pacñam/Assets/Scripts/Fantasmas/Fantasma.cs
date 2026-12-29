@@ -3,9 +3,9 @@ using UnityEngine;
 using System.Collections.Generic;
 using System.Linq;
 
-public class Pacman : MonoBehaviour
+public class Fantasma : MonoBehaviour
 {
-    public int idPacman;
+    public int idFantasma;
     public (int row, int col) previous_position;
     public (int row, int col) current_position;
     public (int row, int col) destino;
@@ -26,9 +26,9 @@ public class Pacman : MonoBehaviour
     public float intervaloRecalculo = 0.5f;
     private float timerRecalculo = 0f;
 
-    private class Node 
+    private class Node
     {
-        public (int,int) position;
+        public (int, int) position;
         public float g;
         public float h;
         public float f;
@@ -45,7 +45,7 @@ public class Pacman : MonoBehaviour
     }
 
 
-    public void Inicializar((int row, int col) posicionInicial, (int row, int col) posicionDestino, Tablero tablero) 
+    public void Inicializar((int row, int col) posicionInicial, (int row, int col) posicionDestino, Tablero tablero)
     {
         current_position = posicionInicial;
         previous_position = posicionInicial;
@@ -59,14 +59,14 @@ public class Pacman : MonoBehaviour
         pathIndex = 1;
 
     }
-    
+
 
     // Update is called once per frame
     void Update()//Equivale a la función think
     {
         timerRecalculo += Time.deltaTime;
         //recalcular el camino periodicamente 
-        if (timerRecalculo >= intervaloRecalculo) 
+        if (timerRecalculo >= intervaloRecalculo)
         {
             timerRecalculo = 0f;
             var nuevoDestino = tablero.ObtenerDestino(this);
@@ -76,7 +76,7 @@ public class Pacman : MonoBehaviour
 
         timer += Time.deltaTime;
 
-        if (timer >= tiempoEntreCasillas) 
+        if (timer >= tiempoEntreCasillas)
         {
             timer = 0f;
 
@@ -87,7 +87,7 @@ public class Pacman : MonoBehaviour
             previous_position = current_position;
             current_position = next_position;
 
-            //mover pacman a la siguiente casilla
+            //mover fantasma a la siguiente casilla
             transform.position = tablero.GetWorldPosition(next_position.x, next_position.y);
 
             pathIndex++;
@@ -95,12 +95,12 @@ public class Pacman : MonoBehaviour
         }
     }
 
-    private Node CreateNode((int, int) position, float g, float h,Node parent) 
+    private Node CreateNode((int, int) position, float g, float h, Node parent)
     {
         return new Node(position, g, h, g + h, parent);
     }
 
-    private List<(int x, int y)> GetValidNeighbors((int x, int y) position) 
+    private List<(int x, int y)> GetValidNeighbors((int x, int y) position)
     {
         List<(int x, int y)> neighbors = new List<(int x, int y)>();
         int row = position.x;
@@ -108,7 +108,7 @@ public class Pacman : MonoBehaviour
 
         (int x, int y)[] directions = { (1, 0), (-1, 0), (0, 1), (0, -1) };
 
-        foreach (var move in directions) 
+        foreach (var move in directions)
         {
             int new_row = row + move.x;
             int new_column = column + move.y;
@@ -119,9 +119,9 @@ public class Pacman : MonoBehaviour
         return neighbors;
     }
 
-    private List<(int,int)> ReconstructPath(Node destinoNode) 
+    private List<(int, int)> ReconstructPath(Node destinoNode)
     {
-        List<(int,int)> path = new List<(int,int)>();
+        List<(int, int)> path = new List<(int, int)>();
 
         Node current = destinoNode;
 
@@ -133,7 +133,7 @@ public class Pacman : MonoBehaviour
         path.Reverse();
         return path;
     }
-    private List<(int, int)> FindPath() 
+    private List<(int, int)> FindPath()
     {
         Node start_node = CreateNode(current_position, 0, heuristica.get_score(current_position, destino), null);
 
@@ -145,14 +145,14 @@ public class Pacman : MonoBehaviour
 
         Node current = open_list.OrderBy(n => n.f).First();
 
-        while (open_list.Count > 0) 
+        while (open_list.Count > 0)
         {
             //Buscar el nodo con menor f
             Node currentNode = open_list[0];
 
-            foreach (Node node in open_list) 
+            foreach (Node node in open_list)
             {
-                if(node.f < currentNode.f)
+                if (node.f < currentNode.f)
                     currentNode = node;
             }
             open_list.Remove(currentNode);
@@ -165,7 +165,7 @@ public class Pacman : MonoBehaviour
 
             List<(int x, int y)> neighbors = GetValidNeighbors(currentPos);
 
-            foreach ((int x, int y) neighbor in neighbors) 
+            foreach ((int x, int y) neighbor in neighbors)
             {
                 if (closedSet.Contains(neighbor)) continue;
 
@@ -173,21 +173,21 @@ public class Pacman : MonoBehaviour
 
                 if (!open_dict.ContainsKey(neighbor))
                 {
-                    Node neighborNode = CreateNode(neighbor, tentative_g, heuristica.get_score(neighbor,destino), currentNode);
+                    Node neighborNode = CreateNode(neighbor, tentative_g, heuristica.get_score(neighbor, destino), currentNode);
 
                     open_dict.Add(neighbor, neighborNode);
                     open_list.Add(neighborNode);
                 }
-                else 
+                else
                 {
                     Node neighborNode = open_dict[neighbor];
 
-                    if (tentative_g < neighborNode.g) 
+                    if (tentative_g < neighborNode.g)
                     {
                         neighborNode.g = tentative_g;
                         neighborNode.f = tentative_g + neighborNode.h;
                         neighborNode.parent = currentNode;
-                        if(!open_list.Contains(neighborNode))
+                        if (!open_list.Contains(neighborNode))
                             open_list.Add(neighborNode);
                     }
                 }
@@ -196,10 +196,10 @@ public class Pacman : MonoBehaviour
         return new List<(int, int)>();
     }
 
-    public void ActualizarDestino((int fila, int columna) nuevoDestino) 
+    public void ActualizarDestino((int fila, int columna) nuevoDestino)
     {
         //Si el destino no ha cambiado, no hacemos nada
-        if(destino == nuevoDestino) return;
+        if (destino == nuevoDestino) return;
         destino = nuevoDestino;
         //recalcular el camino desde la posicion actual 
         path = FindPath();
@@ -212,3 +212,4 @@ public class Pacman : MonoBehaviour
             HealthManager.Instance.LoseLife();
     }
 }
+

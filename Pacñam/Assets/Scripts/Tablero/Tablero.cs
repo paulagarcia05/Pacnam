@@ -12,24 +12,27 @@ public class Tablero : MonoBehaviour
     private const int PASILLO = 1;
     private const int HABITACION = 2;
 
+    //cosas del tablero
     public static Tablero Instance;
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
     public int number_rows = 31;
     public int number_columns = 31;
     float[,] cells = null;
     private Casilla[,] tablero;
 
+    //jugador
     public GameObject jugador = null;
+    private int jugadorFila;
+    private int jugadorColumna;
 
     public Sprite spritePared;
     public Sprite spritePasillo;
     public Sprite spriteMoneda;
 
-    public GameObject pacmanPrefab;
-    public int rangoAparicionPacmans = 5;
-    private int jugadorFila;
-    private int jugadorColumna; 
-    private int numPacmans = 4;
+    //fantasmas
+    public GameObject fantasmaPrefab;
+    public List<Sprite> spritesFantasmas = new List<Sprite>();
+    public int rangoAparicionFantasmas = 5;
+    private int numFantasmas = 4;
 
     public int totalCoins = 0;
 
@@ -39,6 +42,7 @@ public class Tablero : MonoBehaviour
     public int minRoomSize = 3;
     public int maxRoomSize = 5;
     BSPNode raiz;
+
     public float get_cell(int row, int column) { return cells[row,column]; }
     public bool is_wall(int row, int column) { return cells[row, column] == PARED; }//Es pared
     public bool is_into_maze(float fila, float columna) { return 0 <= fila && fila < number_rows && 0 <= columna && columna < number_columns; }
@@ -83,7 +87,7 @@ public class Tablero : MonoBehaviour
         CrearTablero();
 
         SituarJugador();
-        SituarPacmans();
+        SituarFantasmas();
     }
 
 
@@ -309,9 +313,9 @@ public class Tablero : MonoBehaviour
     }
 
     //////////////////////////////////////////
-    /// SITUAR A LOS PACMANS Y DARLES OBJETIVO
+    /// SITUAR A LOS FANTASMAS Y DARLES OBJETIVO
     //////////////////////////////////////////
-    void SituarPacmans()
+    void SituarFantasmas()
     {
         List<(int fila, int columna)> casillasDisponibles = new List<(int fila, int columna)>();
         for (int fila = 0; fila < number_rows; fila++)
@@ -324,53 +328,54 @@ public class Tablero : MonoBehaviour
                     //comprobar la distancia respecto al jugador
                     int distancia = Mathf.Abs(fila - jugadorFila) + Mathf.Abs(columna - jugadorColumna);
 
-                    if (distancia >= rangoAparicionPacmans)
+                    if (distancia >= rangoAparicionFantasmas)
                         casillasDisponibles.Add((fila, columna));
                 }
             }
         }
 
         // Necesitamos 4 posiciones diferentes
-        if (casillasDisponibles.Count < numPacmans)
+        if (casillasDisponibles.Count < numFantasmas)
         {
-            Debug.LogError("No hay suficientes casillas para colocar los 4 Pacmans");
+            Debug.LogError("No hay suficientes casillas para colocar los 4 Fantasmas");
             return;
         }
 
-        //elegir las posiciones iniciales de los cuatro pacman
-        List<(int fila, int columna)> posicionesPacman = new List<(int fila, int columna)>();
-        for (int i = 0; i < numPacmans; i++)
+        //elegir las posiciones iniciales de los cuatro fantasma
+        List<(int fila, int columna)> posicionesFantasmas = new List<(int fila, int columna)>();
+        for (int i = 0; i < numFantasmas; i++)
         {
             int indice = UnityEngine.Random.Range(0, casillasDisponibles.Count);
 
-            posicionesPacman.Add(casillasDisponibles[indice]);
+            posicionesFantasmas.Add(casillasDisponibles[indice]);
 
             casillasDisponibles.RemoveAt(indice);
         }
 
-        //posicion inicial pacman 1
-        var posicionPacman1 = posicionesPacman[0];
+        //posicion inicial fantasma 1
+        var posicionFantasma1 = posicionesFantasmas[0];
         //calcular los destinos 
         var destino1 = (jugadorFila, jugadorColumna);
         var destino2 = CalcularDestinoPorPasillo(destino1, 1);
-        var destino3 = CalcularDestinoPorPasillo(posicionPacman1, 4);
+        var destino3 = CalcularDestinoPorPasillo(posicionFantasma1, 4);
         var destino4 = CalcularDestinoPorPasillo(destino1, 2);
         //guardar los destinos en una lista 
         List<(int fila, int columna)> destinos = new List<(int fila, int columna)> { destino1, destino2, destino3, destino4 };
 
-        //crear los 4 pacmans y asignar los destinos
-        for (int i = 0; i < numPacmans; i++)
+        //crear los 4 fantasma y asignar los destinos
+        for (int i = 0; i < numFantasmas; i++)
         {
-            var posicion = posicionesPacman[i];
+            var posicion = posicionesFantasmas[i];
             var destino = destinos[i];
 
-            GameObject nuevoPacman = Instantiate(pacmanPrefab, GetWorldPosition(posicion.fila, posicion.columna), Quaternion.identity);
-            Pacman pacman = nuevoPacman.GetComponent<Pacman>();
-            pacman.Inicializar(posicion, destino, this);
-            pacman.idPacman = i;
+            GameObject nuevoFantasma = Instantiate(fantasmaPrefab, GetWorldPosition(posicion.fila, posicion.columna), Quaternion.identity);
+            Fantasma fantasma = nuevoFantasma.GetComponent<Fantasma>();
+            fantasma.Inicializar(posicion, destino, this);
+            fantasma.idFantasma = i;
             tablero[posicion.fila, posicion.columna].isOccupied = true;
-            SpriteRenderer pacmanSprite = pacman.GetComponent<SpriteRenderer>();
-            pacmanSprite.sortingOrder = 2;
+            SpriteRenderer fantasmaSprite = fantasma.GetComponent<SpriteRenderer>();
+            fantasmaSprite.sprite = spritesFantasmas[i];
+            fantasmaSprite.sortingOrder = 2;
         }
     }
     private (int fila, int columna) CalcularDestinoPorPasillo((int fila, int columna) inicio, int distancia) 
@@ -401,18 +406,18 @@ public class Tablero : MonoBehaviour
         }
         return actual;
     }
-    public (int fila, int columna) ObtenerDestino(Pacman pacman) 
+    public (int fila, int columna) ObtenerDestino(Fantasma fantasma) 
     {
-        switch (pacman.idPacman) 
+        switch (fantasma.idFantasma) 
         {
             case 0:
                 return ObtenerPosicionJugador();
             case 1:
                 return CalcularDestinoPorPasillo(ObtenerPosicionJugador(), 1);
             case 2:
-                Pacman pacman1 = FindObjectsByType<Pacman>(FindObjectsSortMode.None).FirstOrDefault(p => p.idPacman == 0);
-                if (pacman1 != null)
-                    return CalcularDestinoPorPasillo(pacman1.current_position, 4);
+                Fantasma fantasma1 = FindObjectsByType<Fantasma>(FindObjectsSortMode.None).FirstOrDefault(p => p.idFantasma == 0);
+                if (fantasma1 != null)
+                    return CalcularDestinoPorPasillo(fantasma1.current_position, 4);
                 return ObtenerPosicionJugador();
             case 3:
                 return CalcularDestinoPorPasillo(ObtenerPosicionJugador(), 2);

@@ -441,7 +441,7 @@ Camera:
   m_Enabled: 1
   serializedVersion: 2
   m_ClearFlags: 2
-  m_BackGroundColor: {r: 0.09411765, g: 0.07450981, b: 0.101960786, a: 0}
+  m_BackGroundColor: {r: 0, g: 0, b: 0, a: 0}
   m_projectionMatrixMode: 1
   m_GateFitMode: 2
   m_FOVAxisMode: 0
@@ -733,7 +733,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::HealthManager
   heartPrefab: {fileID: 5273369215734831496, guid: ee9873c93871ca8499ad04232db2ff6f, type: 3}
   heartsContainer: {fileID: 2125731296}
-  currentLives: 1
+  currentLives: 3
 --- !u!4 &1767481215
 Transform:
   m_ObjectHideFlags: 0
@@ -784,8 +784,13 @@ MonoBehaviour:
   spritePared: {fileID: 8901374488737789482, guid: 761f630c69269a54b8c9a87ee7bd4e51, type: 3}
   spritePasillo: {fileID: 4758952892920016243, guid: 985b5d661f1cec947a8682d2ecfe8b5a, type: 3}
   spriteMoneda: {fileID: 7675826601332790545, guid: e7fb7c9cd58a71d44adfaf6277b9f7bc, type: 3}
-  pacmanPrefab: {fileID: 7501141055957840783, guid: 460b636e0a4b3e747840a53a2edcb3f9, type: 3}
-  rangoAparicionPacmans: 5
+  fantasmaPrefab: {fileID: 7501141055957840783, guid: 460b636e0a4b3e747840a53a2edcb3f9, type: 3}
+  spritesFantasmas:
+  - {fileID: -5918511839077262251, guid: 99d7a3f0089f9a94fbd8258718b21a31, type: 3}
+  - {fileID: -6884932779555886391, guid: c05a3fb53401ad941a932d964f9a4009, type: 3}
+  - {fileID: -4940443840221798742, guid: b594fefbd33245d43b7061d46e18a73f, type: 3}
+  - {fileID: -7213344817442003217, guid: a217e7abaedc34645a5d960c2ee04b63, type: 3}
+  rangoAparicionFantasmas: 5
   totalCoins: 0
   minSize: 10
   maxDepth: 4

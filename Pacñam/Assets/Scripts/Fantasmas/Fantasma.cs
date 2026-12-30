@@ -26,6 +26,8 @@ public class Fantasma : MonoBehaviour
     public float intervaloRecalculo = 0.5f;
     private float timerRecalculo = 0f;
 
+    public float intervaloReintento = 0.5f;
+    private float timerReintento = 0f;
     private class Node
     {
         public (int, int) position;
@@ -64,6 +66,8 @@ public class Fantasma : MonoBehaviour
     // Update is called once per frame
     void Update()//Equivale a la función think
     {
+        if (tablero == null) return; 
+
         timerRecalculo += Time.deltaTime;
         //recalcular el camino periodicamente 
         if (timerRecalculo >= intervaloRecalculo)
@@ -72,7 +76,23 @@ public class Fantasma : MonoBehaviour
             var nuevoDestino = tablero.ObtenerDestino(this);
             ActualizarDestino(nuevoDestino);
         }
-        if (path == null || pathIndex >= path.Count) return;
+        if (path == null || path.Count == 0 || pathIndex >= path.Count) 
+        {
+            // Si ya hemos llegado al destino, no necesitamos buscar
+            if (current_position == destino) return;
+
+            // Intentar encontrar un nuevo camino
+            timerReintento += Time.deltaTime;
+
+            if (timerReintento >= intervaloReintento)
+            {
+                timerReintento = 0f;
+
+                path = FindPath();
+                pathIndex = 1;
+            }
+            return;
+        }
 
         timer += Time.deltaTime;
 
@@ -113,7 +133,7 @@ public class Fantasma : MonoBehaviour
             int new_row = row + move.x;
             int new_column = column + move.y;
 
-            if (tablero.is_into_maze(new_row, new_column) && !tablero.is_wall(new_row, new_column))
+            if (tablero.is_into_maze(new_row, new_column) && !tablero.is_wall(new_row, new_column) && !CasillaOcupada(new_row,new_column))
                 neighbors.Add((new_row, new_column));
         }
         return neighbors;
@@ -196,15 +216,32 @@ public class Fantasma : MonoBehaviour
         return new List<(int, int)>();
     }
 
+    private bool CasillaOcupada(int fila, int columna) 
+    {
+        Fantasma[] fantasmas = FindObjectsByType<Fantasma>(FindObjectsSortMode.None);
+        foreach (Fantasma fantasma in fantasmas) 
+        {
+            if (fantasma == this) continue;
+            if(fantasma.current_position.row == fila && fantasma.current_position.col == columna) return true;
+        }
+        return false;
+    }
+
     public void ActualizarDestino((int fila, int columna) nuevoDestino)
     {
         //Si el destino no ha cambiado, no hacemos nada
         if (destino == nuevoDestino) return;
         destino = nuevoDestino;
         //recalcular el camino desde la posicion actual 
+        RecalcularCamino();
+        timerRecalculo = 0f;
+    }
+    private void RecalcularCamino() 
+    {
         path = FindPath();
         pathIndex = 1;
-        timerRecalculo = 0f;
+        timer = 0f;
+        timerReintento = 0f;
     }
     private void OnTriggerEnter2D(Collider2D other)
     {

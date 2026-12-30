@@ -1,5 +1,6 @@
 using System.Collections;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class MovimientoIntro : MonoBehaviour
 {
@@ -15,9 +16,16 @@ public class MovimientoIntro : MonoBehaviour
     [Header("Posición final")]
     public float posicionFinalX = 600f;
 
+    [Header("Animación Pacman")]
+    public Image imagenPacman;
+    public Sprite bocaAbierta;
+    public Sprite bocaCerrada;
+    public float velocidadAnimacion = 0.20f;
+
     private void Start()
     {
         StartCoroutine(MoverPersonajes());
+        StartCoroutine(AnimarBoca());
     }
     IEnumerator MoverPersonajes() 
     {
@@ -35,6 +43,20 @@ public class MovimientoIntro : MonoBehaviour
                 fantasma.anchoredPosition += Vector2.right * movimiento;
             }
             yield return null;
+        }
+    }
+
+    private IEnumerator AnimarBoca()
+    {
+        while (true)
+        {
+            // Boca abierta
+            imagenPacman.sprite = bocaAbierta;
+            yield return new WaitForSeconds(velocidadAnimacion);
+
+            // Boca cerrada
+            imagenPacman.sprite = bocaCerrada;
+            yield return new WaitForSeconds(velocidadAnimacion);
         }
     }
 }

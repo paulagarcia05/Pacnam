@@ -1377,6 +1377,10 @@ MonoBehaviour:
   velocidad: 3
   distanciaEntrePersonajes: 250
   posicionFinalX: 800
+  imagenPacman: {fileID: 321759858}
+  bocaAbierta: {fileID: -1183562079608304716, guid: 04ec88749b585294fa9a7e4812ae1ae7, type: 3}
+  bocaCerrada: {fileID: 2812467094584370472, guid: 9b7e3242b73844641a474ada4b202093, type: 3}
+  velocidadAnimacion: 0.2
 --- !u!1 &1895986152
 GameObject:
   m_ObjectHideFlags: 0
@@ -1861,9 +1865,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 'START
-
-'
+  m_text: EXIT
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 2cb9f543a5fd6b045936f6d4e4a17a53, type: 2}
   m_sharedMaterial: {fileID: -6840557692085740361, guid: 2cb9f543a5fd6b045936f6d4e4a17a53, type: 2}

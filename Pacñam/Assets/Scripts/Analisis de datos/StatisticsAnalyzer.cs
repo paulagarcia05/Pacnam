@@ -7,7 +7,9 @@ using TMPro;
 
 public class StatisticsAnalyzer : MonoBehaviour
 {
-    public TMP_Text statisticsText;
+    public TMP_Text statisticsTextMonedas;
+    public TMP_Text statisticsTextMovimientos;
+    public TMP_Text statisticsTextTiempo;
     private const double ALPHA = 0.05;
     public HistogramChart graficaMonedas;
     public HistogramChart graficaMovimientos;
@@ -24,42 +26,39 @@ public class StatisticsAnalyzer : MonoBehaviour
     {
         List<GameRecord> records = RankingManager.GetAllRecords();
 
-        StringBuilder output = new StringBuilder();
-
-        if(records.Count == 0) 
+        if (records.Count == 0)
         {
-            statisticsText.text = "No hay partidas guardadas";
+            statisticsTextMonedas.text = "No hay partidas guardadas";
+            statisticsTextMovimientos.text = "No hay partidas guardadas";
+            statisticsTextTiempo.text = "No hay partidas guardadas";
             return;
         }
 
-        //Agrupar las partidas por jugador 
-        var players = records.GroupBy(r => r.initials);
-
-        var primerJugador = players.First();
-
+        // Mostrar las tres gráficas
         MostrarGraficaMonedas();
         MostrarGraficaMovimientos();
         MostrarGraficaTiempo();
 
-        foreach (var player in players) 
-        {
-            output.AppendLine("==============================");
-            output.AppendLine("JUGADOR: " + player.Key);
-            output.AppendLine("==============================");
+        // MONEDAS
+        double[] coins = records.Select(r => (double)r.coins).ToArray();
+        StringBuilder outputMonedas = new StringBuilder();
+        AnalizarMetrica(outputMonedas, "Monedas", coins);
 
-            //MONEDAS 
-            double[] coins = player.Select(r => (double)r.coins).ToArray();
-            AnalizarMetrica(output, "Monedas", coins);
-            //MOVIMIENTOS
-            double[] movements = player.Select(r => (double)r.movements).ToArray();
-            AnalizarMetrica(output, "Movimientos", movements);
-            //TIEMPO
-            double[] time = player.Select(r => (double) r.time).ToArray();
-            AnalizarMetrica(output, "Tiempo (s)", time);
+        // MOVIMIENTOS
+        double[] movements = records.Select(r => (double)r.movements).ToArray();
+        StringBuilder outputMovimientos = new StringBuilder();
+        AnalizarMetrica(outputMovimientos, "Movimientos", movements);
 
-            output.AppendLine();
-        }
-        statisticsText.text = output.ToString();
+
+        // TIEMPO
+        double[] time = records.Select(r => (double)r.time).ToArray();
+        StringBuilder outputTiempo = new StringBuilder();
+        AnalizarMetrica(outputTiempo, "Tiempo (s)", time);
+
+        // Asignar resultados a cada pantalla
+        statisticsTextMonedas.text = outputMonedas.ToString();
+        statisticsTextMovimientos.text = outputMovimientos.ToString();
+        statisticsTextTiempo.text = outputTiempo.ToString();
     }
 
     public void AnalizarMetrica(StringBuilder output, string nombre, double[] values) 
@@ -100,8 +99,8 @@ public class StatisticsAnalyzer : MonoBehaviour
                 double p;
                 ShapiroWilk.Calculate(values, out W, out p);
 
-                output.AppendLine("Shapirot-Wilk W: " + W.ToString("F4"));
-                output.AppendLine("p-value: " + p.ToString("F4"));
+                output.AppendLine("Shapirot-Wilk W: " + W.ToString("E4"));
+                output.AppendLine("p-value: " + p.ToString("E4"));
 
                 if (p > ALPHA) { output.AppendLine("Distribución compatible con la normalidad"); }
                 else { output.AppendLine("Se rechaza la hipótesis de normalidad."); }

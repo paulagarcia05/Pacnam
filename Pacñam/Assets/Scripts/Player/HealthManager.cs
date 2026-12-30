@@ -29,6 +29,7 @@ public class HealthManager : MonoBehaviour
         if(currentLives <= 0) 
         {
             GameStats.Instance.FinishGame();
+            return;
         }
 
         Tablero.Instance.SituarJugador();

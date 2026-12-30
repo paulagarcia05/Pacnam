@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using TMPro;
+using System.Collections;
 
 public class Player : MonoBehaviour
 {
@@ -23,6 +24,11 @@ public class Player : MonoBehaviour
 
     public TMP_Text coinsText;
 
+    //Animación
+    public SpriteRenderer spriteRenderer;
+    public Sprite bocaAbierta;
+    public Sprite bocaCerrada;
+    public float velocidadAnimacion = 0.15f;
 
     void Awake()
     {
@@ -34,6 +40,7 @@ public class Player : MonoBehaviour
     {
         //tablero = FindFirstObjectByType<Tablero>();
         ActualizarTextoMonedas();
+        StartCoroutine(AnimarBoca());
     }
 
     // Update is called once per frame
@@ -132,6 +139,7 @@ public class Player : MonoBehaviour
         //comprobar que no sea pared
         if (tablero.is_wall(nuevaFila,nuevaColumna)) return;
 
+        RotarJugador(direccion);
         // Preparar el movimiento
         destinoMovimiento = tablero.GetWorldPosition(nuevaFila, nuevaColumna);
         moviendo = true;
@@ -152,10 +160,33 @@ public class Player : MonoBehaviour
                 return;
             }
         }
+    }
+    private void RotarJugador((int fila, int columna) direccion) 
+    {
+        float angulo = 0f;
+        if (direccion == (0, 1)) // Derecha
+            angulo = 0f;
 
-        
+        else if (direccion == (-1, 0)) // Abajo
+            angulo = -90f;
 
+        else if (direccion == (0, -1)) // Izquierda
+            angulo = 180f;
 
+        else if (direccion == (1, 0)) // Arriba
+            angulo = 90f;
+        transform.rotation = Quaternion.Euler(0f, 0f, angulo);
+    }
+
+    private IEnumerator AnimarBoca() 
+    {
+        while (true) 
+        {
+            spriteRenderer.sprite= bocaAbierta;
+            yield return new WaitForSeconds(velocidadAnimacion);
+            spriteRenderer.sprite= bocaCerrada;
+            yield return new WaitForSeconds(velocidadAnimacion);
+        }
     }
     public void Teletransportar((int fila, int columna) nuevaPosicion) 
     {

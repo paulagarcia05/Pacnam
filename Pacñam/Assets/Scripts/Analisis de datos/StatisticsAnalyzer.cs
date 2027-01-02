@@ -71,7 +71,7 @@ public class StatisticsAnalyzer : MonoBehaviour
         double high = Percentile(values, 0.90);
 
         output.AppendLine();
-        output.AppendLine("Métrica: " + nombre);
+        output.AppendLine("Metrica: " + nombre);
 
         output.AppendLine("Media: " + media.ToString("F2"));
 
@@ -103,7 +103,7 @@ public class StatisticsAnalyzer : MonoBehaviour
                 output.AppendLine("p-value: " + p.ToString("E4"));
 
                 if (p > ALPHA) { output.AppendLine("Distribución compatible con la normalidad"); }
-                else { output.AppendLine("Se rechaza la hipótesis de normalidad."); }
+                else { output.AppendLine("\nSe rechaza la hipótesis de normalidad."); }
 
             }
             catch (Exception e) 

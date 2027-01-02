@@ -406,6 +406,21 @@ public class Tablero : MonoBehaviour
         }
         return actual;
     }
+    private (int fila, int columna) ObtenerDestinoAleatorio() 
+    {
+        List<(int fila, int columna)> casillasDisponibles = new List<(int fila, int columna)>();
+
+        for(int fila = 0; fila < number_rows; fila++) 
+        {
+            for(int columna = 0; columna < number_columns; columna++) 
+            {
+                if (!is_wall(fila, columna))
+                    casillasDisponibles.Add((fila, columna));
+            }
+        }
+        int indice = UnityEngine.Random.Range(0, casillasDisponibles.Count);
+        return casillasDisponibles[indice];
+    }
     public (int fila, int columna) ObtenerDestino(Fantasma fantasma) 
     {
         switch (fantasma.idFantasma) 
@@ -420,7 +435,7 @@ public class Tablero : MonoBehaviour
                     return CalcularDestinoPorPasillo(fantasma1.current_position, 4);
                 return ObtenerPosicionJugador();
             case 3:
-                return CalcularDestinoPorPasillo(ObtenerPosicionJugador(), 2);
+                return ObtenerDestinoAleatorio();
             default:
                 return ObtenerPosicionJugador();
 

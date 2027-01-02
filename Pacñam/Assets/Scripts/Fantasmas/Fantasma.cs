@@ -23,8 +23,7 @@ public class Fantasma : MonoBehaviour
     public float tiempoEntreCasillas = 0.5f;
     private float timer = 0f;
 
-    public float intervaloRecalculo = 0.5f;
-    private float timerRecalculo = 0f;
+    
 
     public float intervaloReintento = 0.5f;
     private float timerReintento = 0f;
@@ -68,28 +67,22 @@ public class Fantasma : MonoBehaviour
     {
         if (tablero == null) return; 
 
-        timerRecalculo += Time.deltaTime;
-        //recalcular el camino periodicamente 
-        if (timerRecalculo >= intervaloRecalculo)
-        {
-            timerRecalculo = 0f;
-            var nuevoDestino = tablero.ObtenerDestino(this);
-            ActualizarDestino(nuevoDestino);
-        }
+        
+        //recalcular el camino si hemos llegado al destino o si no tenemos caminos 
         if (path == null || path.Count == 0 || pathIndex >= path.Count) 
         {
-            // Si ya hemos llegado al destino, no necesitamos buscar
-            if (current_position == destino) return;
-
-            // Intentar encontrar un nuevo camino
             timerReintento += Time.deltaTime;
 
             if (timerReintento >= intervaloReintento)
             {
                 timerReintento = 0f;
 
-                path = FindPath();
-                pathIndex = 1;
+                // Si hemos llegado al destino o estamos atascados, solicitamos un nuevo destino
+                var nuevoDestino = tablero.ObtenerDestino(this);
+                if(nuevoDestino != destino)
+                    ActualizarDestino(nuevoDestino);
+                else 
+                    RecalcularCamino();
             }
             return;
         }
@@ -234,7 +227,7 @@ public class Fantasma : MonoBehaviour
         destino = nuevoDestino;
         //recalcular el camino desde la posicion actual 
         RecalcularCamino();
-        timerRecalculo = 0f;
+        timerReintento = 0f;
     }
     private void RecalcularCamino() 
     {
